@@ -1,6 +1,6 @@
 <template>
-  <div class="max-w-4xl mx-auto py-16 px-4 sm:px-6 lg:px-8 text-gray-800 font-kantumruy leading-relaxed">
-    <div class="text-center mb-12 border-b border-gray-200 pb-8">
+  <div class="privacy-page max-w-4xl mx-auto py-16 px-4 sm:px-6 lg:px-8 leading-relaxed dark:text-slate-100 dark:[&_h1]:!text-blue-100 dark:[&_h2]:!text-blue-100 dark:[&_p]:!text-slate-200 dark:[&_li]:!text-slate-200 dark:[&_span]:!text-inherit dark:[&_.text-blue-900]:!text-blue-300 dark:[&_.text-blue-800]:!text-blue-300 dark:[&_.text-blue-950]:!text-blue-100 dark:[&_.text-red-700]:!text-red-400">
+    <div class="text-center mb-12 border-b border-gray-200 pb-8 dark:border-white/20">
       <h1 class="text-4xl font-black text-blue-950 mb-4">គោលការណ៍ឯកជនភាព</h1>
       <p class="text-gray-600">ឆ្នាំ ២០២៦</p>
     </div>
@@ -18,7 +18,7 @@
           <li><span class="font-semibold">អាសយដ្ឋានអ៊ីមែល (Email Address)</span></li>
           <li><span class="font-semibold">រូបភាពប្រវត្តិរូប (Profile Picture URL)</span></li>
         </ul>
-        <p class="mt-2 text-sm text-gray-600 bg-gray-100 p-3 rounded-md italic">សំគាល់៖ យើងខ្ញុំ <span class="font-bold text-red-700">មិន</span> ប្រមូល ឬរក្សាទុកលេខសម្ងាត់គណនី Google របស់អ្នកឡើយ។</p>
+        <p class="privacy-note mt-2 text-sm text-gray-600 bg-gray-100 p-3 rounded-md italic">សំគាល់៖ យើងខ្ញុំ <span class="font-bold text-red-700">មិន</span> ប្រមូល ឬរក្សាទុកលេខសម្ងាត់គណនី Google របស់អ្នកឡើយ។</p>
       </section>
 
       <section>
@@ -43,19 +43,49 @@
       <section>
         <h2 class="text-2xl font-bold text-blue-950 mb-3 border-l-4 border-blue-600 pl-3">៤. ទំនាក់ទំនង</h2>
         <p>ប្រសិនបើអ្នកមានសំណួរអំពីគោលការណ៍ឯកជនភាពនេះ សូមទាក់ទងមកយើងខ្ញុំតាមរយៈ៖</p>
-        <p class="mt-2 font-mono text-blue-800 bg-blue-50 p-3 rounded-md">scientia.officialis.9@gmail.com</p>
+        <p class="privacy-email mt-2 font-mono text-blue-800 bg-blue-50 p-3 rounded-md">scientia.officialis.9@gmail.com</p>
       </section>
     </div>
 
-    <div class="mt-16 border-t border-gray-200 pt-8 text-center text-sm text-gray-500">
+    <div class="mt-16 border-t border-gray-200 pt-8 text-center text-sm text-gray-500 dark:border-white/20 dark:text-slate-400">
       © 2026 PCC. All rights reserved.
     </div>
   </div>
 </template>
 
 <style scoped>
-/* Ensure Kantumruy font is loaded for standard Khmer look */
-.font-kantumruy {
-  font-family: 'Kantumruy Pro', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Koh+Santepheap:wght@300;400;700;900&display=swap');
+
+.privacy-page {
+  font-family: 'Koh Santepheap', 'KantumruyPro', 'Kantumruy Pro', sans-serif;
+  color: #1e293b;
+}
+
+.privacy-page :where(p, li) {
+  color: #334155;
+}
+
+.privacy-page :where(h1, h2, .text-blue-950) {
+  color: #172554;
+}
+
+.privacy-page :where(.text-blue-900, .text-blue-800) {
+  color: #1e40af;
+}
+
+.privacy-page :where(.text-red-700) {
+  color: #b91c1c;
+}
+
+:global(.dark) .privacy-note {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.82);
+  color: #e2e8f0;
+}
+
+:global(.dark) .privacy-email {
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  background: rgba(30, 64, 175, 0.18);
+  color: #bfdbfe;
 }
 </style>

@@ -97,4 +97,14 @@ html, body {
   /* លុប position: relative ចោល ព្រោះវាជាមេរោគធ្វើឱ្យ Navbar របូតរមៀលចុះក្រោម */
   background-color: #ffffff; /* ការពារកុំឱ្យលោតពណ៌ខ្មៅនៅខាងក្រោយ Background */
 }
+html.dark,
+html.dark body {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+html.dark #__nuxt {
+  min-height: 100vh;
+  background-color: #0f172a;
+}
 </style>

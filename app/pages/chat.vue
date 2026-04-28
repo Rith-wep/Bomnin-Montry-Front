@@ -144,14 +144,14 @@ const resizeTextarea = (e) => {
 </script>
 
 <template>
-    <div class="w-full bg-transparent -mt-4 md:py-14 lg:py-5 px-4 md:px-8 font-kantumruy flex flex-col items-center">
-        <div class="w-full max-w-4xl flex flex-col h-[10vh] md:h-[40vh] min-h-[500px] bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="flex w-full min-h-[calc(100vh-14rem)] bg-transparent px-4 py-6 font-kantumruy sm:min-h-[calc(100vh-13rem)] md:min-h-[calc(100vh-10rem)] md:px-8 md:py-8 lg:min-h-[calc(100vh-9rem)]">
+        <div class="mx-auto flex h-fit w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
             <div class="bg-[#1e3a8a] text-white text-center font-bold tracking-wide z-10 shadow-md flex items-center justify-center">
                 <span class="text-md md:text-xl">វិទូ សូមជម្រាបសួរ</span>
                 <img :src="'/icons/robot/robot.png'" alt="robot" class="w-20 h-20 md:w-30 md:h-30 object-contain mb-2 drop-shadow-lg">
             </div>
 
-            <div ref="chatContainer" class="flex-1 overflow-y-auto w-full p-6 scroll-smooth hide-scrollbar space-y-6 bg-slate-50">
+            <div ref="chatContainer" class="w-full max-h-[52vh] overflow-y-auto p-6 scroll-smooth hide-scrollbar space-y-6 bg-slate-50 md:max-h-[calc(100vh-24rem)] lg:max-h-[calc(100vh-22rem)]">
                 
                 <div v-for="(msg, i) in messages" :key="i" class="w-full flex" :class="msg.role === 'user' ? 'justify-end' : 'justify-start'">
                     

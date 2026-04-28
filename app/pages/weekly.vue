@@ -152,8 +152,8 @@ const jumpToMe = async () => {
 
 </script>
 <template>
-  <div class="min-h-screen font-kantumruy px-4 -mt-16 md:mt-5 lg:-mt-12">
-    <div class="max-w-6xl mx-auto">
+  <div class="min-h-screen overflow-x-hidden font-kantumruy px-2 pt-2 sm:px-4 md:pt-5 lg:pt-2">
+    <div class="mx-auto w-full max-w-6xl">
         
         <div v-if="isLoading" class="flex flex-col items-center justify-center py-20">
             <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-600 mb-4"></div>
@@ -167,21 +167,24 @@ const jumpToMe = async () => {
         </div>
 
         <div v-else-if="users.length > 0">
-            <div v-if="topThree.length > 0" class="flex flex-row justify-center items-end gap-10 md:gap-x-20 mb-8 md:mb-10 mt-12 md:mt-16">
-                <div v-for="(user, idx) in topThree" :key="user.rank" @click="openUserProfile(user)" class="relative flex flex-col items-center group duration-300 hover:-translate-y-1 transition-all cursor-pointer" :class="{'order-2 -mt-6 md:-mt-12 z-20 scale-105 md:scale-110': user.rank === 1, 'order-1 z-10': user.rank === 2, 'order-3 z-10': user.rank === 3}">
-                    <div class="rounded-2xl md:rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-3 md:p-6 w-[105px] sm:w-36 md:w-48 flex flex-col items-center border-b-4 relative overflow-hidden bg-white hover:bg-gray-50 transition-colors" :class="{'border-yellow-400': user.rank === 1, 'border-gray-300': user.rank === 2, 'border-orange-300': user.rank === 3}">
-                        <div class="absolute top-2 right-2 md:top-4 md:right-4 text-xl md:text-4xl font-black opacity-40 font-sans" :class="{'text-yellow-400': user.rank === 1, 'text-gray-500': user.rank === 2, 'text-orange-500': user.rank === 3}">#{{ user.rank }}</div>
-                        <div class="w-14 h-14 md:w-24 md:h-24 rounded-full p-1 mb-2 md:mb-4 relative" :class="{'bg-gradient-to-tr from-yellow-300 to-yellow-500 shadow-yellow-200 shadow-xl': user.rank === 1, 'bg-gradient-to-tr from-gray-200 to-gray-400 shadow-gray-200 shadow-lg': user.rank === 2, 'bg-gradient-to-tr from-orange-200 to-orange-400 shadow-orange-200 shadow-lg': user.rank === 3}">
-                            <img :src="getOptimizedAvatar(user.avatar, user.name)" class="w-full h-full rounded-full object-cover object-center border-2 md:border-4 border-white" alt="Avatar" referrerpolicy="no-referrer">
+            <div v-if="topThree.length > 0" class="mx-auto mt-8 mb-8 grid w-full max-w-[28rem] grid-cols-3 items-end gap-2 sm:max-w-2xl sm:gap-4 md:mt-16 md:mb-10 md:max-w-4xl md:gap-10 lg:gap-16">
+                <div v-for="(user, idx) in topThree" :key="user.rank" @click="openUserProfile(user)" class="relative flex min-w-0 flex-col items-center group duration-300 hover:-translate-y-1 transition-all cursor-pointer" :class="{'order-2 -mt-5 z-20 md:-mt-12 md:scale-110': user.rank === 1, 'order-1 z-10': user.rank === 2, 'order-3 z-10': user.rank === 3}">
+                    <div class="relative flex w-full min-w-0 flex-col items-center overflow-hidden rounded-2xl border border-white/40 bg-white/90 px-2 py-3 shadow-[0_18px_46px_rgba(15,23,42,0.14)] backdrop-blur-md transition-colors hover:bg-white/95 dark:border-white/10 dark:bg-slate-900/75 dark:hover:bg-slate-900/90 sm:px-3 sm:py-4 md:w-52 md:rounded-3xl md:p-6 md:shadow-[0_24px_60px_rgba(15,23,42,0.16)]">
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] animate-weekly-shimmer bg-[linear-gradient(90deg,transparent,#facc15,#f97316,#f59e0b,transparent)] bg-[length:220%_100%]"></div>
+                        <div class="relative mb-2 rounded-full border-2 border-amber-300 bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 p-[3px] shadow-[0_0_30px_rgba(245,158,11,0.4)] md:mb-3 md:p-1">
+                            <div class="rounded-full border-2 border-white/90 bg-white p-[3px] dark:border-amber-100/80">
+                                <img :src="getOptimizedAvatar(user.avatar, user.name)" class="h-12 w-12 rounded-full object-cover object-center border border-amber-100 sm:h-14 sm:w-14 md:h-24 md:w-24" alt="Avatar" referrerpolicy="no-referrer">
+                            </div>
                         </div>
-                        <h3 class="font-kantumruy text-[12px] md:text-lg text-gray-800 font-bold text-center mb-1 w-full truncate">{{ user.name }}</h3>
-                        <p class="text-[9px] md:text-xs text-gray-500 italic mb-3 md:mb-4 text-center h-6 md:h-8 flex items-center justify-center leading-tight px-1 line-clamp-2">"{{ user.bio }}"</p>
-                        <div class="bg-blue-50 text-blue-800 font-bold px-3 py-1 md:px-6 md:py-2 rounded-full text-[11px] md:text-xl shadow-inner font-kantumruy">{{ user.score }}</div>
+                        <div class="mb-2 bg-[linear-gradient(135deg,#fde68a,#f59e0b,#f97316)] bg-clip-text text-center text-xl font-black leading-none text-transparent drop-shadow-[0_6px_16px_rgba(245,158,11,0.32)] sm:text-2xl md:mb-4 md:text-4xl">#{{ user.rank }}</div>
+                        <h3 class="font-kantumruy mb-1 w-full text-center text-[11px] font-bold leading-tight text-slate-900 dark:text-slate-100 sm:text-xs md:text-lg">{{ user.name }}</h3>
+                        <p class="mb-3 flex h-8 items-center justify-center px-0.5 text-center text-[8px] font-light italic leading-tight text-slate-400 line-clamp-2 sm:text-[9px] md:mb-5 md:h-10 md:text-xs">{{ user.bio || 'Share your story or motto...' }}</p>
+                        <div class="rounded-full bg-amber-600 px-3 py-1.5 font-kantumruy text-[11px] font-black text-white shadow-[0_12px_24px_rgba(217,119,6,0.28)] ring-1 ring-amber-300/50 md:px-4 md:text-sm">{{ user.score }}</div>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4 mb-8">
+            <div class="grid grid-cols-2 gap-3 mb-8 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-5">
                 <div v-for="user in restUsers" :key="user.rank" @click="openUserProfile(user)" class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-200 p-3 md:p-4 flex flex-col items-center gap-2 md:gap-3 relative overflow-hidden group cursor-pointer hover:bg-blue-50/50">
                     <div class="absolute top-2 left-2 md:left-3 font-bold text-gray-300 text-xs md:text-sm">#{{ user.rank }}</div>
                     <div class="relative mt-2">
@@ -194,7 +197,7 @@ const jumpToMe = async () => {
                 </div>
             </div>
             
-            <div class="text-center mt-6">
+            <div class="mt-6 text-center">
                 <button @click="openModal" class="bg-gradient-to-r from-blue-600 to-blue-800 text-white font-kantumruy px-8 py-3 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-sm md:text-base">
                     មើលតារាងពេញ
                 </button>
@@ -209,30 +212,31 @@ const jumpToMe = async () => {
     </div>
 
     <transition enter-active-class="transition duration-300 ease-out" enter-from-class="transform translate-y-full opacity-0" enter-to-class="transform translate-y-0 opacity-100" leave-active-class="transition duration-200 ease-in" leave-from-class="transform translate-y-0 opacity-100" leave-to-class="transform translate-y-full opacity-0">
-        <div v-if="isModalOpen" class="fixed inset-0 z-[100] bg-gray-50 flex flex-col font-kantumruy overflow-hidden">
+        <div v-if="isModalOpen" class="fixed inset-0 z-[100] flex flex-col overflow-hidden bg-slate-100/95 font-kantumruy backdrop-blur-xl dark:bg-slate-950/95">
             
-            <div class="bg-white px-4 py-4 md:py-6 shadow-sm border-b border-gray-200 z-10">
+            <div class="z-10 border-b border-white/60 bg-white/85 px-4 py-4 shadow-[0_12px_32px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80 md:py-6">
                 <div class="max-w-4xl mx-auto flex flex-col gap-4">
                     
-                    <div class="flex justify-between items-center bg-white border border-gray-300 rounded-full px-6 py-3 shadow-sm relative">
-                        <h2 class="font-kantumruy text-lg md:text-xl text-gray-800 font-bold">តារាងពិន្ទុពេញ</h2>
-                        <button @click="closeModal" class="text-gray-400 hover:text-red-500 transition-colors">
+                    <div class="relative flex items-center justify-between overflow-hidden rounded-2xl border border-white/70 bg-white/90 px-5 py-3 shadow-[0_12px_28px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-slate-900/85">
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] animate-weekly-shimmer bg-[linear-gradient(90deg,transparent,#facc15,#f97316,#f59e0b,transparent)] bg-[length:220%_100%]"></div>
+                        <h2 class="font-kantumruy text-base font-black text-slate-900 dark:text-slate-100 md:text-xl">តារាងពិន្ទុពេញ</h2>
+                        <button @click="closeModal" class="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                         </button>
                     </div>
 
                     <div class="flex items-center gap-3">
                         <div class="relative flex-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute left-4 top-1/2 transform -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                             <input 
                                 type="text" 
                                 v-model="searchText"
                                 placeholder="ស្វែងរកឈ្មោះសមាជិក..."
-                                class="w-full bg-white border border-gray-300 rounded-full px-4 py-3 pl-12 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm text-gray-700 transition-all"
+                                class="w-full rounded-2xl border border-white/70 bg-white/90 px-4 py-3 pl-12 pr-12 text-sm text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.06)] outline-none transition-all placeholder:text-slate-400 focus:border-amber-300 focus:ring-4 focus:ring-amber-400/15 dark:border-white/10 dark:bg-slate-900/80 dark:text-slate-100 dark:placeholder:text-slate-500"
                             >
                         </div>
                         
-                        <button @click="jumpToMe" title="find me" class="bg-white border border-gray-300 rounded-full p-2.5 hover:bg-blue-50 hover:border-blue-300 transition-colors shadow-sm flex-shrink-0 relative">
+                        <button @click="jumpToMe" title="find me" class="relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-amber-200/80 bg-amber-50 text-amber-700 shadow-[0_10px_24px_rgba(217,119,6,0.12)] transition hover:border-amber-300 hover:bg-amber-100 dark:border-amber-300/20 dark:bg-amber-400/10">
                             <img src="/icons/search/search.png" alt="find me" class="h-6 w-6 text-blue-600 group-hover:scale-[6] transition-transform">
                         </button>
                     </div>
@@ -240,41 +244,53 @@ const jumpToMe = async () => {
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto p-2 md:p-4 custom-scrollbar bg-gray-50 scroll-smooth">
-                <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-200 p-2 md:p-6 pb-20">
+            <div class="custom-scrollbar flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.12),transparent_34%),linear-gradient(180deg,rgba(248,250,252,0.96),rgba(241,245,249,0.96))] p-3 scroll-smooth dark:bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.12),transparent_34%),linear-gradient(180deg,rgba(2,6,23,0.96),rgba(15,23,42,0.96))] md:p-5">
+                <div class="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-white/70 bg-white/82 p-3 pb-20 shadow-[0_24px_70px_rgba(15,23,42,0.12)] backdrop-blur-md dark:border-white/10 dark:bg-slate-900/78 md:p-6">
+                    <div class="pointer-events-none absolute inset-x-0 top-0 h-[3px] animate-weekly-shimmer bg-[linear-gradient(90deg,transparent,#facc15,#f97316,#f59e0b,transparent)] bg-[length:220%_100%]"></div>
                     
-                    <div class="flex justify-between items-center px-4 md:px-6 py-4 border-b border-gray-100 text-gray-800 font-bold text-xs md:text-sm">
-                        <div class="w-12 md:w-20 text-center">លេខ</div>
-                        <div class="flex-1 text-left px-2 md:px-4">ឈ្មោះសមាជិក</div>
-                        <div class="w-20 md:w-24 text-right">ពិន្ទុ</div>
+                    <div class="mb-4 grid grid-cols-[4rem_1fr_5rem] items-center border-b border-slate-200/70 px-3 py-4 text-[11px] font-black uppercase tracking-[0.14em] text-slate-500 dark:border-white/10 dark:text-slate-400 md:grid-cols-[7rem_1fr_7rem] md:px-6 md:text-xs">
+                        <div class="text-center">លេខ</div>
+                        <div class="text-left">ឈ្មោះសមាជិក</div>
+                        <div class="text-right">ពិន្ទុ</div>
                     </div>
 
-                    <div class="flex flex-col gap-2 mt-4">
+                    <div class="flex flex-col gap-3">
                         <div 
                             v-for="user in filteredUsers" 
                             :key="user.rank"
                             :id="`user-row-${user.rank}`" 
                             @click="openUserProfile(user)"
-                            class="flex items-center justify-between p-2 md:p-3 border border-gray-200 rounded-2xl hover:bg-gray-50 hover:border-blue-300 cursor-pointer transition-all duration-200 bg-white shadow-sm"
+                            class="group grid cursor-pointer grid-cols-[4rem_1fr_5rem] items-center rounded-2xl border p-2.5 shadow-[0_10px_26px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(15,23,42,0.1)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.24)] md:grid-cols-[7rem_1fr_7rem] md:p-3"
+                            :class="{
+                                'border-amber-300/70 bg-gradient-to-r from-amber-50/95 via-white/90 to-white/80 dark:from-amber-400/20 dark:via-slate-900/88 dark:to-slate-900/78': user.rank === 1,
+                                'border-slate-300/80 bg-gradient-to-r from-slate-100/95 via-white/90 to-white/80 dark:from-slate-300/15 dark:via-slate-900/88 dark:to-slate-900/78': user.rank === 2,
+                                'border-orange-300/70 bg-gradient-to-r from-orange-50/95 via-white/90 to-white/80 dark:border-orange-300/40 dark:bg-gradient-to-r dark:from-orange-500/18 dark:via-slate-950/90 dark:to-slate-900/86': user.rank === 3,
+                                'border-white/70 bg-white/88 hover:border-amber-200 dark:border-white/10 dark:bg-slate-950/46 dark:hover:border-amber-300/30': user.rank > 3
+                            }"
                         >
-                            <div class="w-12 md:w-20 flex justify-center text-2xl md:text-3xl">
-                                <span v-if="user.rank === 1">🥇</span>
-                                <span v-else-if="user.rank === 2">🥈</span>
-                                <span v-else-if="user.rank === 3">🥉</span>
-                                <div v-else class="w-7 h-7 md:w-8 md:h-8 rounded-full bg-yellow-50 text-yellow-600 border border-yellow-200 flex items-center justify-center text-[11px] md:text-sm font-bold">
+                            <div class="flex justify-center">
+                                <div
+                                    class="flex h-9 w-9 items-center justify-center rounded-full text-xs font-black ring-1 md:h-10 md:w-10 md:text-sm"
+                                    :class="{
+                                        'bg-amber-500 text-white shadow-[0_0_22px_rgba(245,158,11,0.35)] ring-amber-200': user.rank === 1,
+                                        'bg-slate-200 text-slate-700 ring-slate-300 dark:bg-slate-300 dark:text-slate-900': user.rank === 2,
+                                        'bg-orange-400 text-white ring-orange-200': user.rank === 3,
+                                        'bg-white text-amber-600 ring-amber-200 dark:bg-white/8 dark:text-amber-300 dark:ring-amber-300/25': user.rank > 3
+                                    }"
+                                >
                                     {{ user.rank }}
                                 </div>
                             </div>
 
-                            <div class="flex-1 flex items-center gap-3 px-2 md:px-4 min-w-0">
-                                <img :src="getOptimizedAvatar(user.avatar, user.name)" class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover border border-gray-200 flex-shrink-0" alt="Avatar" referrerpolicy="no-referrer">
+                            <div class="flex min-w-0 items-center gap-3 px-2 md:px-4">
+                                <img :src="getOptimizedAvatar(user.avatar, user.name)" class="h-11 w-11 flex-shrink-0 rounded-full border-2 border-white object-cover shadow-md ring-1 ring-slate-200/80 transition-transform group-hover:scale-105 dark:border-slate-800 dark:ring-white/10 md:h-12 md:w-12" alt="Avatar" referrerpolicy="no-referrer">
                                 <div class="min-w-0">
-                                    <h4 class="font-bold text-gray-800 text-[13px] md:text-base truncate">{{ user.name }}</h4>
-                                    <p class="text-[10px] md:text-xs text-gray-500 truncate">{{ user.bio }}</p>
+                                    <h4 class="truncate text-[13px] font-black text-slate-900 dark:text-slate-100 md:text-base">{{ user.name }}</h4>
+                                    <p class="truncate text-[10px] font-light text-slate-500 dark:text-slate-400 md:text-xs">{{ user.bio || 'Share your story or motto...' }}</p>
                                 </div>
                             </div>
 
-                            <div class="w-20 md:w-24 text-right text-gray-600 font-bold text-[13px] md:text-base pr-2">
+                            <div class="justify-self-end rounded-full bg-slate-900 px-3 py-1.5 text-right text-[13px] font-black text-white shadow-[0_10px_22px_rgba(15,23,42,0.16)] dark:bg-amber-500 dark:text-slate-950 md:px-4 md:text-base">
                                 {{ user.score }}
                             </div>
                         </div>
@@ -292,30 +308,30 @@ const jumpToMe = async () => {
         <div v-if="selectedUser" class="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
             <div @click="closeUserProfile" class="absolute inset-0"></div>
             
-            <div class="bg-white rounded-[2rem] shadow-2xl w-full max-w-sm overflow-hidden relative z-10">
+            <div class="relative z-10 w-full max-w-sm overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-2xl dark:border-white/10 dark:bg-slate-900 dark:shadow-[0_24px_80px_rgba(0,0,0,0.58)]">
                 
-                <button @click="closeUserProfile" class="absolute top-4 right-4 bg-white/50 backdrop-blur-md rounded-full p-2 text-gray-800 hover:bg-white transition-colors z-20">
+                <button @click="closeUserProfile" class="absolute top-4 right-4 z-20 rounded-full bg-white/60 p-2 text-gray-800 backdrop-blur-md transition-colors hover:bg-white dark:bg-slate-950/50 dark:text-slate-200 dark:hover:bg-slate-800">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
                 </button>
 
-                <div class="h-32 bg-gradient-to-r from-blue-700 to-blue-900 relative">
-                    <div class="absolute -bottom-4 right-6 bg-yellow-400 text-white font-bold px-4 py-1 rounded-full shadow-lg border-2 border-white z-10 text-sm">
+                <div class="relative h-32 bg-gradient-to-r from-blue-700 to-blue-900 dark:from-slate-950 dark:via-blue-950 dark:to-slate-900">
+                    <div class="absolute -bottom-4 right-6 z-10 rounded-full border-2 border-white bg-yellow-400 px-4 py-1 text-sm font-bold text-white shadow-lg dark:border-slate-900 dark:bg-amber-500 dark:text-slate-950">
                         Rank #{{ selectedUser.rank }}
                     </div>
                 </div>
 
-                <div class="px-6 pb-6 pt-0 relative flex flex-col items-center text-center">
+                <div class="relative flex flex-col items-center px-6 pb-6 pt-0 text-center">
                     
-                    <div class="w-24 h-24 rounded-full border-4 border-white shadow-lg overflow-hidden -mt-12 bg-white mb-3">
+                    <div class="-mt-12 mb-3 h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-white shadow-lg dark:border-slate-900 dark:bg-slate-950 dark:shadow-[0_18px_38px_rgba(0,0,0,0.45)]">
                         <img :src="getOptimizedAvatar(selectedUser.avatar, selectedUser.name)" class="w-full h-full object-cover" referrerpolicy="no-referrer">
                     </div>
 
-                    <h2 class="font-kantumruy font-bold text-xl text-gray-800 mb-2">{{ selectedUser.name }}</h2>
-                    <p class="text-gray-500 text-[13px] md:text-sm italic mb-4 px-2 line-clamp-3">"{{ selectedUser.bio }}"</p>
+                    <h2 class="mb-2 font-kantumruy text-xl font-bold text-gray-800 dark:text-slate-100">{{ selectedUser.name }}</h2>
+                    <p class="mb-4 line-clamp-3 px-2 text-[13px] italic text-gray-500 dark:text-slate-400 md:text-sm">"{{ selectedUser.bio }}"</p>
 
-                    <div class="w-full bg-blue-50 border border-blue-100 rounded-xl py-3 px-4 mb-4 flex justify-between items-center">
-                        <span class="text-gray-600 text-[13px] md:text-sm font-bold">ពិន្ទុសប្ដាហ៍មុន</span>
-                        <span class="font-kantumruy font-bold text-blue-800 text-lg md:text-xl">{{ selectedUser.score }}</span>
+                    <div class="mb-4 flex w-full items-center justify-between rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 dark:border-sky-300/15 dark:bg-slate-950/55">
+                        <span class="text-[13px] font-bold text-gray-600 dark:text-slate-300 md:text-sm">ពិន្ទុសប្ដាហ៍មុន</span>
+                        <span class="font-kantumruy text-lg font-bold text-blue-800 dark:text-sky-300 md:text-xl">{{ selectedUser.score }}</span>
                     </div>
 
                     <div class="flex gap-3 justify-center" v-if="selectedUser.socials && selectedUser.socials.length > 0">
@@ -333,7 +349,7 @@ const jumpToMe = async () => {
                             <svg v-if="link.type === 'tiktok'" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 1 0-1 13.6 6.84 6.84 0 0 0 6.82-6.85V9.65a7.35 7.35 0 0 0 3.41 1.28V6.69z"/></svg>
                         </a>
                     </div>
-                    <div v-else class="text-[13px] text-gray-400 italic mt-2">
+                    <div v-else class="mt-2 text-[13px] italic text-gray-400 dark:text-slate-500">
                         មិនមានគណនីបណ្តាញសង្គមទេ
                     </div>
                 </div>
@@ -349,4 +365,17 @@ const jumpToMe = async () => {
 .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; border-radius: 8px; }
 .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.animate-weekly-shimmer {
+  animation: weeklyShimmer 2.8s linear infinite;
+}
+
+@keyframes weeklyShimmer {
+  0% {
+    background-position: 220% 0;
+  }
+  100% {
+    background-position: -220% 0;
+  }
+}
 </style>

@@ -183,11 +183,13 @@ const getOptionBoxClass = (key) => {
     const isSelected = selectedAnswer.value === key;
 
     if (!isAnswerChecked.value) {
-        return isSelected ? 'border-[#7c3aed] bg-violet-50' : 'border-gray-200 bg-white hover:border-violet-300';
+        return isSelected
+            ? 'border-slate-400 bg-slate-50 dark:border-violet-300/70 dark:bg-violet-400/10'
+            : 'border-gray-200 bg-white hover:border-violet-300 dark:border-white/10 dark:bg-slate-950/45 dark:hover:border-violet-300/35 dark:hover:bg-slate-900/85';
     } else {
-        if (isCorrect) return 'border-[#22c55e] border-2 bg-[#f0fdf4] z-10 shadow-sm'; 
-        if (isSelected && !isCorrect) return 'border-[#ef4444] border-2 bg-[#fef2f2] z-10'; 
-        return 'border-gray-200 bg-white opacity-50 pointer-events-none'; 
+        if (isCorrect) return 'border-[#22c55e] border-2 bg-[#f0fdf4] z-10 shadow-sm dark:bg-emerald-500/15 dark:border-emerald-400';
+        if (isSelected && !isCorrect) return 'border-[#ef4444] border-2 bg-[#fef2f2] z-10 dark:bg-red-500/15 dark:border-red-400';
+        return 'border-gray-200 bg-white opacity-50 pointer-events-none dark:border-white/10 dark:bg-slate-950/45';
     }
 };
 
@@ -196,11 +198,11 @@ const getRadioCircleClass = (key) => {
     const isSelected = selectedAnswer.value === key;
 
     if (!isAnswerChecked.value) {
-         return isSelected ? 'border-[#7c3aed]' : 'border-gray-300';
+         return isSelected ? 'border-[#7c3aed] dark:border-violet-300' : 'border-gray-300 dark:border-slate-600';
     } else {
-        if (isCorrect) return 'border-[#22c55e]';
-        if (isSelected && !isCorrect) return 'border-[#ef4444]';
-        return 'border-gray-200';
+        if (isCorrect) return 'border-[#22c55e] dark:border-emerald-400';
+        if (isSelected && !isCorrect) return 'border-[#ef4444] dark:border-red-400';
+        return 'border-gray-200 dark:border-slate-700';
     }
 };
 
@@ -209,84 +211,84 @@ const getOptionTextClass = (key) => {
     const isSelected = selectedAnswer.value === key;
 
     if (!isAnswerChecked.value) {
-        return isSelected ? 'text-[#7c3aed] font-medium' : 'text-gray-800';
+        return isSelected ? 'text-[#7c3aed] font-medium dark:text-violet-200' : 'text-gray-800 dark:text-slate-100';
     } else {
-        if (isCorrect) return 'text-[#166534] font-bold'; 
-        if (isSelected && !isCorrect) return 'text-[#991b1b] font-bold'; 
-        return 'text-gray-500';
+        if (isCorrect) return 'text-[#166534] font-bold dark:text-emerald-300';
+        if (isSelected && !isCorrect) return 'text-[#991b1b] font-bold dark:text-red-300';
+        return 'text-gray-500 dark:text-slate-400';
     }
 };
 </script>
 
 <template>
-  <div class="bg-transparent font-kantumruy flex items-center justify-center p-4 -mt-12 md:mt-5 lg:-mt-8">
-    <div class="w-full max-w-3xl space-y-5">
+  <div class="bg-transparent font-kantumruy flex flex-1 flex-col px-4">
+    <div class="flex flex-1 flex-col w-full max-w-3xl mx-auto space-y-5">
       
-      <div v-if="pending" class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl shadow-sm border border-gray-100">
+      <div v-if="pending" class="flex flex-1 flex-col items-center justify-center bg-white rounded-3xl shadow-sm border border-gray-100 dark:border-white/10 dark:bg-slate-900/85">
         <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-violet-600"></div>
       </div>
 
-      <div v-else-if="error" class="text-center py-20 bg-white rounded-3xl shadow-sm p-8 border border-gray-100">
+      <div v-else-if="error" class="flex flex-1 flex-col items-center justify-center text-center bg-white rounded-3xl shadow-sm p-8 border border-gray-100 dark:border-white/10 dark:bg-slate-900/85">
          <template v-if="error.statusCode === 401">
              <h1 class="text-2xl font-bold mb-3 text-red-500">តម្រូវឱ្យចូលគណនី</h1>
-             <p class="text-gray-600 mb-6">អ្នកត្រូវតែភ្ជាប់គណនី (Login) ជាមុនសិនទើបអាចអនុវត្តបាន។</p>
+             <p class="text-gray-600 mb-6 dark:text-slate-300">អ្នកត្រូវតែភ្ជាប់គណនី (Login) ជាមុនសិនទើបអាចអនុវត្តបាន។</p>
              <button @click="openLoginModal" class="bg-violet-600 text-white px-8 py-3 rounded-full shadow-md hover:bg-violet-700 transition-colors">ចូលគណនីឥឡូវនេះ</button>
          </template>
          <template v-else>
-             <h1 class="text-2xl text-red-500 font-bold mb-2">មិនមានទិន្នន័យទេ</h1>
+             <h1 class="text-2xl text-red-500 font-bold mb-2 dark:text-red-300">មិនមានទិន្នន័យទេ</h1>
              <button @click="router.push('/')" class="bg-violet-600 text-white px-6 py-2.5 rounded-full mt-5 shadow-md hover:bg-violet-700">ត្រឡប់ទៅទំព័រដើម</button>
          </template>
       </div>
 
-      <div v-else-if="isLimitReached || isFinished || (!pending && !error && rawQuestions.length === 0)" class="text-center py-20 bg-white rounded-3xl shadow-sm p-8 -mt-8 md:mt-0 border border-gray-100 animate-fade-in">
-         <div class="w-20 h-20 bg-violet-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <div v-else-if="isLimitReached || isFinished || (!pending && !error && rawQuestions.length === 0)" class="flex flex-1 flex-col items-center justify-center text-center bg-white rounded-3xl shadow-sm p-8 border border-gray-100 animate-fade-in dark:border-white/10 dark:bg-slate-900/85">
+         <div class="w-20 h-20 bg-violet-100 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-violet-400/15">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
          </div>
          
          <template v-if="isSubscribed">
-             <h1 class="text-2xl font-bold mb-2 text-gray-800">កូតាប្រចាំថ្ងៃត្រូវបានបញ្ចប់!</h1>
-             <p class="text-gray-600 mb-6">អ្នកបានអនុវត្តពេញកូតាសម្រាប់ថ្ងៃនេះរួចរាល់ហើយ។ សូមរង់ចាំបន្តការអនុវត្តនៅថ្ងៃស្អែក។</p>
+             <h1 class="text-2xl font-bold mb-2 text-gray-800 dark:text-slate-100">កូតាប្រចាំថ្ងៃត្រូវបានបញ្ចប់!</h1>
+             <p class="text-gray-600 mb-6 dark:text-slate-300">អ្នកបានអនុវត្តពេញកូតាសម្រាប់ថ្ងៃនេះរួចរាល់ហើយ។ សូមរង់ចាំបន្តការអនុវត្តនៅថ្ងៃស្អែក។</p>
              <button @click="router.push('/')" class="bg-violet-600 text-white px-8 py-3 rounded-full font-bold shadow-md hover:bg-violet-700 transition-colors">ត្រឡប់ទៅទំព័រដើម</button>
          </template>
          
          <template v-else>
-             <h1 class="text-2xl font-bold mb-2 text-gray-800">អស់កូតាឥតគិតថ្លៃហើយ!</h1>
-             <p class="text-gray-600 mb-6">អ្នកបានអនុវត្តអស់កូតាប្រចាំថ្ងៃហើយ។ សូមទិញគម្រោង (Subscribe) ដើម្បីដោះសោរសិទ្ធិអនុវត្តរហូតដល់ ១០០ សំណួរជារៀងរាល់ថ្ងៃ។</p>
+             <h1 class="text-2xl font-bold mb-2 text-gray-800 dark:text-slate-100">អស់កូតាឥតគិតថ្លៃហើយ!</h1>
+             <p class="text-gray-600 mb-6 dark:text-slate-300">អ្នកបានអនុវត្តអស់កូតាប្រចាំថ្ងៃហើយ។ សូមទិញគម្រោង (Subscribe) ដើម្បីដោះសោរសិទ្ធិអនុវត្តរហូតដល់ ១០០ សំណួរជារៀងរាល់ថ្ងៃ។</p>
              <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                 <button @click="router.push('/')" class="bg-gray-200 text-gray-800 px-6 py-2.5 rounded-full shadow-sm hover:bg-gray-300">ត្រឡប់ទៅទំព័រដើម</button>
+                 <button @click="router.push('/')" class="bg-gray-200 text-gray-800 px-6 py-2.5 rounded-full shadow-sm hover:bg-gray-300 dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/15">ត្រឡប់ទៅទំព័រដើម</button>
                  <button @click="openSubscribe" class="bg-violet-600 text-white px-6 py-2.5 rounded-full shadow-md hover:bg-violet-700">ទិញគម្រោងឥឡូវនេះ</button>
              </div>
          </template>
 
       </div>
 
-      <div v-else-if="!isFinished && !isLimitReached && currentQ" class="space-y-4 animate-fade-in">
+      <div v-else-if="!isFinished && !isLimitReached && currentQ" class="space-y-4 py-6 md:py-8 animate-fade-in">
 
-        <div class="bg-white rounded-2xl border border-gray-300 shadow-sm p-3 px-6 flex flex-col justify-center">
+        <div class="bg-white rounded-2xl border border-gray-300 shadow-sm p-3 px-6 flex flex-col justify-center dark:border-white/10 dark:bg-slate-900/85">
             <div class="flex justify-between items-center mb-3">
-                <span class="text-gray-800 font-bold text-sm md:text-[15px] tracking-wide">
+                <span class="text-gray-800 font-bold text-sm md:text-[15px] tracking-wide dark:text-slate-100">
                     អនុវត្តប្រចាំថ្ងៃ ({{ toKhmerNumeral(Math.min(sessionAttempted + 1, dailyLimit)) }}/{{ toKhmerNumeral(dailyLimit) }})
                 </span>
-                <span class="text-black italic text-sm md:text-[15px]">Score: <span class="text-red-600">{{ sessionScore }}</span></span>
+                <span class="text-black italic text-sm md:text-[15px] dark:text-slate-200">Score: <span class="text-red-600">{{ sessionScore }}</span></span>
             </div>
-            <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
+            <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden dark:bg-slate-800">
                 <div class="h-full bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-full transition-all duration-500" :style="{ width: `${progressPercent}%` }"></div>
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col relative pb-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col relative pb-4 dark:border-white/10 dark:bg-slate-900/85">
             <div class="absolute left-0 top-0 bottom-0 w-2.5 bg-violet-500 z-10"></div>
             
-            <div class="bg-violet-50 p-3 pl-8 md:pl-10 flex items-start gap-4 border-b border-violet-100 z-0">
-                <div class="w-9 h-9 md:w-10 md:h-10 shrink-0 bg-violet-600 text-white rounded-full flex items-center justify-center font-bold text-lg border-[3px] border-white shadow-sm mt-0.5">
+            <div class="bg-violet-50 p-3 pl-8 md:pl-10 flex items-start gap-4 border-b border-violet-100 z-0 dark:border-violet-300/20 dark:bg-violet-950/70">
+                <div class="w-9 h-9 md:w-10 md:h-10 shrink-0 bg-violet-600 text-white rounded-full flex items-center justify-center font-bold text-lg border-[3px] border-white shadow-sm mt-0.5 dark:border-violet-200/20">
                     {{ toKhmerNumeral(Math.min(sessionAttempted + 1, dailyLimit)) }}
                 </div>
-                <h2 class="text-gray-900 font-bold text-base md:text-[17px] leading-relaxed mt-1 md:mt-1.5">
+                <h2 class="text-gray-900 font-bold text-base md:text-[17px] leading-relaxed mt-1 md:mt-1.5 dark:text-violet-50">
                     {{ currentQ.question_text }}
                 </h2>
             </div>
 
-            <div class="p-5 md:p-6 pl-8 md:pl-10 flex flex-col gap-3.5 bg-white z-0 relative">
+            <div class="p-5 md:p-6 pl-8 md:pl-10 flex flex-col gap-3.5 bg-white z-0 relative dark:bg-slate-900/85">
                 <div class="absolute left-0 top-0 bottom-0 w-2.5 bg-violet-500 z-10"></div>
                 <div 
                     v-for="(text, key) in currentQ.options" 
@@ -295,7 +297,7 @@ const getOptionTextClass = (key) => {
                     class="relative rounded-xl p-3.5 pl-[52px] transition-all duration-300 cursor-pointer border"
                     :class="getOptionBoxClass(key)"
                 >
-                    <div class="absolute left-[16px] top-1/2 -translate-y-1/2 w-[22px] h-[22px] rounded-full border-[1.5px] flex items-center justify-center bg-white shadow-sm"
+                    <div class="absolute left-[16px] top-1/2 -translate-y-1/2 w-[22px] h-[22px] rounded-full border-[1.5px] flex items-center justify-center bg-white shadow-sm dark:bg-slate-950"
                         :class="getRadioCircleClass(key)">
                         <div v-if="!isAnswerChecked && selectedAnswer === key" class="w-[10px] h-[10px] bg-violet-600 rounded-full"></div>
                         <div v-else-if="isAnswerChecked && key === normalizedCorrectAnswer" class="w-[10px] h-[10px] bg-[#22c55e] rounded-full"></div>
@@ -314,7 +316,7 @@ const getOptionTextClass = (key) => {
                     @click="handleMainAction"
                     :disabled="!isAnswerChecked"
                     class="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-bold text-white text-[15px] tracking-wide transition-all duration-200 shadow-sm"
-                    :class="(!isAnswerChecked) ? 'bg-gray-400 cursor-not-allowed shadow-none' : 'bg-violet-600 hover:bg-violet-700 active:scale-[0.98]'"
+                    :class="(!isAnswerChecked) ? 'bg-gray-400 cursor-not-allowed shadow-none dark:bg-slate-700 dark:text-slate-300' : 'bg-violet-600 hover:bg-violet-700 active:scale-[0.98]'"
                 >
                     ពិនិត្យចម្លើយ (មើលការពន្យល់)
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>

@@ -121,49 +121,65 @@ const handleClose = () => {
               <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
 
-          <div ref="modalContentRef" class="bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col border border-gray-200">
+          <div ref="modalContentRef" class="bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col border border-gray-200 dark:border-white/10 dark:bg-slate-900">
             
-            <div class="bg-[#e6f4ea] p-5 md:p-6 flex items-start gap-4 border-b border-[#cce5d3]">
+            <div class="bg-[#e6f4ea] p-5 md:p-6 flex items-start gap-4 border-b border-[#cce5d3] dark:border-emerald-400/20 dark:bg-emerald-950/80">
                <div class="w-8 h-8 md:w-10 md:h-10 shrink-0 mt-0.5">
                    <img src="/logo.png" class="w-full h-full object-contain" alt="Logo" />
                </div>
-               <h2 class="font-kantumruy font-bold text-gray-900 text-[16px] md:text-[18px] leading-relaxed">
+               <h2 class="font-kantumruy font-bold text-gray-900 text-[16px] md:text-[18px] leading-relaxed dark:text-emerald-50">
                   {{ questionText }}
                </h2>
             </div>
 
-            <div class="p-5 md:p-6 bg-white relative">
+            <div class="p-5 md:p-6 bg-white relative dark:bg-slate-900">
                <div class="border-l-[4px] border-[#d97706] pl-4 md:pl-6 py-1">
                   
                   <div class="mb-5">
                      <div class="flex items-center gap-2 mb-1.5">
-                        <span class="text-[18px]">✅</span>
-                        <span class="font-kantumruy font-bold text-[#166534] text-[15px] md:text-[16px]">
+                        <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-400/15 dark:text-emerald-300" aria-hidden="true">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        </span>
+                        <span class="font-kantumruy font-bold text-[#166534] text-[15px] md:text-[16px] dark:text-emerald-300">
                             {{ labels.correctAnswer }}
                         </span>
                      </div>
-                     <p class="font-kantumruy font-bold text-gray-900 text-[15px] md:text-[17px] ml-7">
+                     <p class="font-kantumruy font-bold text-gray-900 text-[15px] md:text-[17px] ml-7 dark:text-slate-100">
                         {{ optionLabelFn(correctOptionKey) }} {{ correctOptionText }}
                      </p>
                   </div>
 
                   <div class="mb-2">
                      <div class="flex items-center gap-2 mb-2">
-                        <span class="text-[20px] drop-shadow-sm">💡</span>
-                        <h3 class="font-bold text-gray-800 font-kantumruy text-[15px] md:text-[16px]">
+                        <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300" aria-hidden="true">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 14c.2-1 .7-1.7 1.5-2.5A4.8 4.8 0 0 0 18 8 6 6 0 0 0 6 8c0 1.4.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5" />
+                            <path d="M9 18h6" />
+                            <path d="M10 22h4" />
+                          </svg>
+                        </span>
+                        <h3 class="font-bold text-gray-800 font-kantumruy text-[15px] md:text-[16px] dark:text-slate-100">
                             {{ labels.explanationTitle }}
                         </h3>
                      </div>
-                     <p class="text-gray-700 font-kantumruy leading-[1.8] text-[14px] md:text-[16px] whitespace-pre-wrap ml-7">
+                     <p class="text-gray-700 font-kantumruy leading-[1.8] text-[14px] md:text-[16px] whitespace-pre-wrap ml-7 dark:text-slate-300">
                         {{ explanation || labels.noExplanation }}
                      </p>
                   </div>
                </div>
             </div>
 
-            <div v-if="source" class="bg-[#f8fafc] px-5 py-4 md:px-7 md:py-5 flex items-start gap-3 border-t border-gray-100 w-full overflow-hidden">
-              <span class="text-[18px] md:text-[20px] mt-0.5 opacity-80 shrink-0">📚</span>
-              <p class="text-gray-500 font-kantumruy text-[13px] md:text-[15px] leading-relaxed mt-1 flex-1 min-w-0 w-full break-words">
+            <div v-if="source" class="bg-[#f8fafc] px-5 py-4 md:px-7 md:py-5 flex items-start gap-3 border-t border-gray-100 w-full overflow-hidden dark:border-white/10 dark:bg-slate-950/65">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-400/15 dark:text-indigo-300" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 7v14" />
+                  <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 1 3 18.5z" />
+                  <path d="M12 3h6.5A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 0-2.5-2.5H12" />
+                </svg>
+              </span>
+              <p class="text-gray-500 font-kantumruy text-[13px] md:text-[15px] leading-relaxed mt-1 flex-1 min-w-0 w-full break-words dark:text-slate-400">
                   <span class="font-bold">{{ labels.source }}</span> {{ source }}
               </p>
             </div>
@@ -172,7 +188,7 @@ const handleClose = () => {
           <div class="mt-2 flex flex-col gap-3">
               
               <div class="flex items-center gap-3 w-full">
-                  <button @click="handleSaveImage" :disabled="isGenerating" class="flex items-center justify-center gap-2 bg-[#e0e7ff] text-[#4338ca] px-5 py-3 rounded-full font-bold font-kantumruy hover:bg-[#c7d2fe] transition-colors shadow-sm text-[14px] disabled:opacity-50">
+                  <button @click="handleSaveImage" :disabled="isGenerating" class="flex items-center justify-center gap-2 bg-[#e0e7ff] text-[#4338ca] px-5 py-3 rounded-full font-bold font-kantumruy hover:bg-[#c7d2fe] transition-colors shadow-sm text-[14px] disabled:opacity-50 dark:bg-indigo-400/15 dark:text-indigo-200 dark:hover:bg-indigo-400/25">
                       <span>{{ labels.save }}</span>
                       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                   </button>
@@ -184,7 +200,7 @@ const handleClose = () => {
                   </button>
               </div>
 
-              <button @click="handleClose" class="w-full bg-[#1e3a8a] text-white px-5 py-3.5 md:py-4 rounded-2xl font-bold font-kantumruy text-[15px] md:text-[16px] hover:bg-gray-800 transition-colors shadow-lg active:scale-[0.98] flex items-center justify-center gap-2">
+              <button @click="handleClose" class="w-full bg-[#1e3a8a] text-white px-5 py-3.5 md:py-4 rounded-2xl font-bold font-kantumruy text-[15px] md:text-[16px] hover:bg-gray-800 transition-colors shadow-lg active:scale-[0.98] flex items-center justify-center gap-2 dark:bg-amber-600 dark:hover:bg-amber-500">
                   <span>{{ labels.nextBtn }}</span>
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
               </button>

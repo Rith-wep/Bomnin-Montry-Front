@@ -1,6 +1,6 @@
 // plugins/google-login.client.ts
 
-import vue3GoogleLogin from 'vue3-google-login'
+import { GoogleLogin, googleSdkLoaded } from 'vue3-google-login'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig()
@@ -11,10 +11,21 @@ export default defineNuxtPlugin((nuxtApp) => {
     return
   }
 
-  nuxtApp.vueApp.use(vue3GoogleLogin, {
-    clientId: googleClientId,
-    config: {
-        use_fedcm: true
-    }
-  })
+  nuxtApp.vueApp.component('GoogleLogin', GoogleLogin)
+
+  const warmGoogleSdk = () => {
+    googleSdkLoaded(() => {
+      window.google?.accounts.id.initialize({
+        client_id: googleClientId,
+        use_fedcm_for_prompt: true,
+        callback: () => {},
+      })
+    })
+  }
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(warmGoogleSdk, { timeout: 2500 })
+  } else {
+    window.setTimeout(warmGoogleSdk, 1200)
+  }
 })

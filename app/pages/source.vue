@@ -2169,20 +2169,20 @@ const handlePdfClick = async (item) => {
 </script>
 
 <template>
-  <div class="min-h-screen font-siemreap py-4 md:py-10 lg:py-6 px-4">
+  <div class="min-h-screen font-siemreap px-4 pb-4 pt-1 md:pb-10 md:pt-4 lg:pb-6 lg:pt-2 text-slate-900 dark:text-slate-100">
     <div class="max-w-7xl mx-auto">
 
-        <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6 mb-4 md:mb-5">
             <div class="w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
-                <div class="flex gap-2 min-w-max px-1">
+                <div class="flex gap-1.5 md:gap-2 min-w-max px-1">
                     <button 
                         v-for="cat in categories" 
                         :key="cat.id"
                         @click="setCategory(cat.id)"
-                        class="px-5 py-2.5 rounded-full text-sm transition-all duration-200 border font-kantumruy"
+                        class="px-3 py-2 md:px-5 md:py-2.5 rounded-full text-xs md:text-sm transition-all duration-200 border font-kantumruy whitespace-nowrap"
                         :class="activeCategory === cat.id 
-                            ? 'bg-[#1e3a8a] text-white border-[#1e3a8a] shadow-md transform ' 
-                            : 'bg-white text-gray-600 border-gray-200 hover:bg-blue-50 hover:border-blue-200'"
+                            ? 'bg-[#1e3a8a] text-white border-[#1e3a8a] shadow-md transform dark:bg-sky-500/20 dark:text-sky-100 dark:border-sky-300/50 dark:shadow-[0_0_20px_rgba(56,189,248,0.18)]' 
+                            : 'bg-white text-gray-600 border-gray-200 hover:bg-blue-50 hover:border-blue-200 dark:bg-slate-900/80 dark:text-slate-300 dark:border-white/10 dark:hover:bg-white/10 dark:hover:border-sky-300/30'"
                     >
                         {{ cat.name }}
                     </button>
@@ -2190,15 +2190,16 @@ const handlePdfClick = async (item) => {
             </div>
         </div>
 
-        <div v-if="filteredResources.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div v-if="filteredResources.length > 0" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
             <div 
                 v-for="item in filteredResources" 
                 :key="item.id"
-                class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full"
+                class="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-50 bg-white/90 backdrop-blur shadow-[0_1px_2px_rgba(15,23,42,0.04),0_10px_24px_rgba(15,23,42,0.06),0_24px_48px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_4px_10px_rgba(15,23,42,0.05),0_18px_36px_rgba(15,23,42,0.08),0_30px_60px_rgba(59,130,246,0.10)] dark:border-white/10 dark:bg-slate-900/80 dark:shadow-[0_18px_44px_rgba(0,0,0,0.32)] dark:hover:shadow-[0_24px_60px_rgba(14,165,233,0.16)]"
             >
-                <div class="h-full bg-gray-100 relative overflow-hidden">
-                    <img :src="getCoverUrl(item.image)" :alt="item.title" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-90 group-hover:opacity-100">
-                    <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-bold shadow-sm flex items-center gap-1"
+                <div class="relative mx-3 mt-3 aspect-[3/4] overflow-hidden rounded-xl bg-slate-100 md:mx-4 md:mt-4 dark:bg-slate-950">
+                    <img :src="getCoverUrl(item.image)" :alt="item.title" class="h-full w-full object-cover object-top opacity-95 transition-opacity duration-500 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,23,42,0.06),transparent_28%)]"></div>
+                    <div class="absolute top-2 right-2 md:top-3 md:right-3 bg-white/90 backdrop-blur-sm px-1.5 py-1 md:px-2 md:py-1 rounded-lg text-[10px] md:text-xs font-bold shadow-sm flex items-center gap-1 dark:bg-slate-950/80 dark:shadow-[0_10px_24px_rgba(0,0,0,0.22)]"
                          :class="item.type === 'PDF' ? 'text-red-500' : 'text-blue-500'">
                         <svg v-if="item.type === 'PDF'" xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd" /></svg>
                         <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" /></svg>
@@ -2206,19 +2207,19 @@ const handlePdfClick = async (item) => {
                     </div>
                 </div>
 
-                <div class="p-5 flex-1 flex flex-col">
-                    <h3 class="font-moul text-sm text-[#1e3a8a] mb-2 leading-relaxed line-clamp-3" :title="item.title">
+                <div class="flex flex-1 flex-col px-3 pb-3 pt-4 md:px-4 md:pb-4 md:pt-5">
+                    <h3 class="mb-2 line-clamp-2 text-xs font-bold leading-snug text-slate-800 md:mb-2.5 md:line-clamp-2 md:text-sm md:leading-relaxed dark:text-slate-100" :title="item.title">
                         {{ item.title }}
                     </h3>
-                    <p class="text-xs font-kantumruy text-gray-500 mb-4 line-clamp-2 flex-1">{{ item.description }}</p>
+                    <p class="mb-4 flex-1 line-clamp-3 text-[10px] font-kantumruy leading-snug text-slate-500 md:mb-5 md:text-xs dark:text-slate-400">{{ item.description }}</p>
                     
-                    <div class="flex items-center justify-between text-[10px] text-gray-400 font-medium mb-4 pt-4 border-t border-gray-50">
+                    <div class="mb-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[9px] font-medium text-slate-400 md:mb-5 md:pt-4 md:text-[10px] dark:border-white/10 dark:text-slate-500">
                         <span class="flex items-center gap-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-2.5 w-2.5 md:h-3 md:w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                             {{ item.date }}
                         </span>
                         <span class="flex items-center gap-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-2.5 w-2.5 md:h-3 md:w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                             {{ item.size }}
                         </span>
                     </div>
@@ -2226,10 +2227,10 @@ const handlePdfClick = async (item) => {
                     <a 
                         href="#"
                         @click.prevent="handlePdfClick(item)"
-                        class="w-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white font-bold py-2 rounded-lg text-xs transition-colors flex items-center justify-center gap-2"
+                        class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[linear-gradient(135deg,#1d4ed8,#1e3a8a)] py-2.5 text-[10px] font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_20px_rgba(30,58,138,0.24)] transition-all duration-300 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_14px_28px_rgba(30,58,138,0.3)] md:gap-2 md:text-xs"
                     >
                         <span>អានឯកសារ</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-2.5 w-2.5 transition-transform duration-300 group-hover:translate-x-1 md:h-3 md:w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </a>
@@ -2237,8 +2238,8 @@ const handlePdfClick = async (item) => {
             </div>
         </div>
 
-        <div v-else class="text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm">
-            <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div v-else class="text-center py-20 bg-white rounded-3xl border border-gray-100 shadow-sm dark:border-white/10 dark:bg-slate-900/80">
+            <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-slate-950/80">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
