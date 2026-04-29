@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import QuizExplanationModal from '@/components/QuizExplanationModal.vue';
 
@@ -31,6 +31,17 @@ const isLimitReached = ref(false);
 const selectedAnswer = ref(null);
 const isAnswerChecked = ref(false); 
 const showExplanationModal = ref(false);
+const showResultModal = ref(false);
+const elapsedSeconds = ref(0);
+const questionTimerStartedAt = ref(null);
+const timerInterval = ref(null);
+const hasSessionStarted = ref(false);
+const hasShownCompletionModal = ref(false);
+const averageQuestionTime = 75;
+const resultSnapshot = ref({
+    score: 0,
+    timeSpent: 0,
+});
 
 // 🔥 ប្រើប្រាស់អថេរ ៣ នេះដើម្បីគ្រប់គ្រង Progress ប្រចាំថ្ងៃ
 // - sessionAttempted: ចំនួនសំណួរដែលបានឆ្លើយ (ត្រូវ + ខុស) — ប្រើសម្រាប់លេខសំណួរ
@@ -74,6 +85,10 @@ const currentQ = computed(() => pendingQuestions.value[0]);
 
 // 🔥 គណនាភាគរយផ្អែកលើ កូតាជាក់ស្ដែង (50 ឬ 100)
 const progressPercent = computed(() => (sessionAttempted.value / dailyLimit.value) * 100);
+const formattedElapsedTime = computed(() => formatDuration(elapsedSeconds.value));
+const formattedResultTime = computed(() => formatDuration(resultSnapshot.value.timeSpent));
+const isFastRun = computed(() => resultSnapshot.value.timeSpent > 0 && resultSnapshot.value.timeSpent <= averageQuestionTime);
+const isSessionComplete = computed(() => isLimitReached.value || isFinished.value || (!pending.value && !error.value && rawQuestions.value.length === 0));
 
 const isEnglishSubject = ref(false); 
 
@@ -85,6 +100,37 @@ const getOptionLabel = (key) => {
 const toKhmerNumeral = (num) => {
     const khmerDigits = ['០','១','២','៣','៤','៥','៦','៧','៨','៩'];
     return num.toString().split('').map(digit => khmerDigits[digit] || digit).join('');
+};
+
+const formatDuration = (seconds) => {
+    const safeSeconds = Math.max(0, Number(seconds) || 0);
+    const minutes = String(Math.floor(safeSeconds / 60)).padStart(2, '0');
+    const secs = String(safeSeconds % 60).padStart(2, '0');
+    return `${minutes}:${secs}`;
+};
+
+const stopTimer = () => {
+    if (!import.meta.client) return;
+    if (timerInterval.value) {
+        clearInterval(timerInterval.value);
+        timerInterval.value = null;
+    }
+};
+
+const startTimer = (reset = false) => {
+    if (!import.meta.client) return;
+    if (reset || !hasSessionStarted.value || !questionTimerStartedAt.value) {
+        elapsedSeconds.value = 0;
+        questionTimerStartedAt.value = Date.now();
+        hasSessionStarted.value = true;
+        hasShownCompletionModal.value = false;
+    }
+
+    stopTimer();
+    timerInterval.value = setInterval(() => {
+        if (!questionTimerStartedAt.value) return;
+        elapsedSeconds.value = Math.floor((Date.now() - questionTimerStartedAt.value) / 1000);
+    }, 1000);
 };
 
 const normalizedCorrectAnswer = computed(() => {
@@ -174,9 +220,43 @@ const resetQuestionState = () => {
 const handleModalStop = () => {
     showExplanationModal.value = false;
     if(confirm("តើអ្នកពិតជាចង់បញ្ឈប់ការអនុវត្តនេះមែនទេ?")) {
+        stopTimer();
         router.back();
     }
 };
+
+watch(currentQ, (newQuestion) => {
+    if (newQuestion && !hasSessionStarted.value) {
+        startTimer(true);
+        return;
+    }
+
+    if (newQuestion && hasSessionStarted.value && !timerInterval.value && !showResultModal.value) {
+        startTimer();
+    }
+}, { immediate: true });
+
+watch(showResultModal, (isOpen) => {
+    if (isOpen) {
+        stopTimer();
+    }
+});
+
+watch(isSessionComplete, (isComplete) => {
+    if (!isComplete || !hasSessionStarted.value || hasShownCompletionModal.value) return;
+
+    stopTimer();
+    resultSnapshot.value = {
+        score: sessionScore.value,
+        timeSpent: elapsedSeconds.value,
+    };
+    showResultModal.value = true;
+    hasShownCompletionModal.value = true;
+});
+
+onBeforeUnmount(() => {
+    stopTimer();
+});
 
 const getOptionBoxClass = (key) => {
     const isCorrect = key === normalizedCorrectAnswer.value;
@@ -276,10 +356,27 @@ const getOptionTextClass = (key) => {
             </div>
         </div>
 
+        <div class="flex items-center justify-between gap-3 px-1 py-1">
+            <p class="status-badge mr-2 text-xs font-medium text-slate-500 dark:text-slate-300">
+                ការអនុវត្តបានចាប់ផ្តើម
+            </p>
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-slate-800/30 px-3 py-1 text-white ring-1 ring-white/10 backdrop-blur-md">
+                <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white/10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 animate-[tick_1.2s_ease-in-out_infinite]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="8.5" />
+                        <path d="M12 7.5v5l3 2" />
+                    </svg>
+                </span>
+                <span class="font-mono text-[11px] font-semibold tracking-[0.12em] sm:text-sm sm:tracking-[0.18em]">
+                    {{ formattedElapsedTime }}
+                </span>
+            </div>
+        </div>
+
         <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex flex-col relative pb-4 dark:border-white/10 dark:bg-slate-900/85">
             <div class="absolute left-0 top-0 bottom-0 w-2.5 bg-violet-500 z-10"></div>
             
-            <div class="bg-violet-50 p-3 pl-8 md:pl-10 flex items-start gap-4 border-b border-violet-100 z-0 dark:border-violet-300/20 dark:bg-violet-950/70">
+            <div class="bg-violet-50 p-3 pl-8 pr-24 md:pl-10 md:pr-28 flex items-start gap-4 border-b border-violet-100 z-0 dark:border-violet-300/20 dark:bg-violet-950/70">
                 <div class="w-9 h-9 md:w-10 md:h-10 shrink-0 bg-violet-600 text-white rounded-full flex items-center justify-center font-bold text-lg border-[3px] border-white shadow-sm mt-0.5 dark:border-violet-200/20">
                     {{ toKhmerNumeral(Math.min(sessionAttempted + 1, dailyLimit)) }}
                 </div>
@@ -340,6 +437,102 @@ const getOptionTextClass = (key) => {
           @stop="handleModalStop"
       />
 
+      <Teleport to="body">
+        <Transition name="results-pop">
+          <div
+            v-if="showResultModal"
+            class="fixed inset-0 z-[1100] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
+            @click.self="showResultModal = false"
+          >
+            <div
+              class="relative w-full max-w-xl overflow-hidden rounded-[30px] border border-white/40 bg-white/75 p-6 shadow-[0_30px_120px_rgba(15,23,42,0.28)] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/90 md:p-7"
+              :class="isFastRun ? 'fast-glow' : ''"
+            >
+              <div v-if="isFastRun" class="pointer-events-none absolute inset-0 overflow-hidden">
+                <span class="confetti-dot left-[12%] top-[18%]"></span>
+                <span class="confetti-dot delay-150 left-[78%] top-[16%]"></span>
+                <span class="confetti-dot delay-300 left-[22%] top-[76%]"></span>
+                <span class="confetti-dot delay-500 left-[84%] top-[68%]"></span>
+              </div>
+
+              <div class="relative">
+                <div class="mb-5 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-black uppercase tracking-[0.32em] text-violet-500/80 dark:text-violet-300/80">
+                      Daily Quiz
+                    </p>
+                    <h3 class="mt-2 font-kantumruy text-2xl font-black text-slate-950 dark:text-white">
+                      លទ្ធផលនៃការប្រឡង
+                    </h3>
+                  </div>
+                  <div class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                    {{ isFastRun ? 'Fast Finish' : 'Completed' }}
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="rounded-3xl border border-white/50 bg-white/55 p-5 shadow-inner shadow-orange-200/20 backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+                    <div class="mb-3 flex items-center gap-3">
+                      <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-500 shadow-[0_0_20px_rgba(249,115,22,0.24)] dark:text-orange-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2c.6 2.6-.8 4.4-2.1 6.1-1.1 1.3-2 2.5-2 4.2a4.1 4.1 0 0 0 8.2 0c0-2.1-1.1-3.5-2.3-5C12.8 6 11.9 4.7 12 2Z" />
+                          <path d="M8.7 14.5c.2 2 1.5 3.5 3.3 3.5 1.7 0 3-1.3 3.3-3.1.2-1.2-.1-2.3-.8-3.3-.6 1.2-1.6 2.1-2.8 2.6-1 .4-2.1.5-3 .3Z" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Score</p>
+                        <p class="font-kantumruy text-2xl font-black text-slate-950 dark:text-white">
+                          {{ toKhmerNumeral(resultSnapshot.score) }}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-3xl border border-white/50 bg-white/55 p-5 shadow-inner shadow-cyan-200/20 backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+                    <div class="mb-3 flex items-center gap-3">
+                      <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-500 shadow-[0_0_22px_rgba(34,211,238,0.28)] dark:text-cyan-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-[pulse_2.2s_ease-in-out_infinite]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="13" r="7" />
+                          <path d="M12 13V9.5" />
+                          <path d="M12 13l2.5 1.5" />
+                          <path d="M9 2h6" />
+                          <path d="M12 2v4" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Time Spent</p>
+                        <p class="font-kantumruy text-2xl font-black tracking-[0.16em] text-slate-950 dark:text-white">
+                          {{ formattedResultTime }}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p v-if="isFastRun" class="mt-5 font-kantumruy text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                  ល្បឿនលឿនជាងមធ្យម ប្រសើរណាស់
+                </p>
+
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <button
+                    @click="showResultModal = false"
+                    class="flex-1 rounded-2xl border border-slate-300/70 bg-white/70 px-5 py-3 font-kantumruy text-sm font-bold text-slate-700 transition hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+                  >
+                    បិទ
+                  </button>
+                  <button
+                    @click="router.push('/')"
+                    class="results-home-button flex-1 rounded-2xl bg-violet-600 px-5 py-3 font-kantumruy text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition hover:bg-violet-700"
+                  >
+                    មើលការពន្យល់
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Transition>
+      </Teleport>
+
     </div>
   </div>
 </template>
@@ -349,5 +542,118 @@ const getOptionTextClass = (key) => {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+.results-pop-enter-active,
+.results-pop-leave-active {
+  transition: opacity 0.28s ease;
+}
+.results-pop-enter-active > div,
+.results-pop-leave-active > div {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+.results-pop-enter-from,
+.results-pop-leave-to {
+  opacity: 0;
+}
+.results-pop-enter-from > div,
+.results-pop-leave-to > div {
+  opacity: 0;
+  transform: scale(0.94) translateY(14px);
+}
+.fast-glow::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 55%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+.confetti-dot {
+  position: absolute;
+  height: 10px;
+  width: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.95), rgba(59, 130, 246, 0.95));
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+  animation: floatBurst 2.8s ease-in-out infinite;
+}
+.delay-150 { animation-delay: 150ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+.status-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.42);
+  padding: 0.38rem 0.8rem 0.38rem 1.35rem;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+.status-badge::before {
+  content: '';
+  position: absolute;
+  left: 0.62rem;
+  top: 50%;
+  height: 0.38rem;
+  width: 0.38rem;
+  border-radius: 9999px;
+  background: #4ade80;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 rgba(74, 222, 128, 0.4);
+  animation: statusDot 1.8s ease-in-out infinite;
+}
+.status-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.22) 45%, transparent 72%);
+  transform: translateX(-140%);
+  animation: statusSweep 3.4s ease-in-out infinite;
+}
+.dark .status-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.results-home-button {
+  color: transparent;
+  position: relative;
+}
+.results-home-button::after {
+  content: 'ទៅទំព័រដើម';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+@keyframes tick {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.08) rotate(-6deg); }
+  70% { transform: scale(1) rotate(4deg); }
+}
+@keyframes statusSweep {
+  0%, 100% { transform: translateX(-140%); }
+  55% { transform: translateX(140%); }
+}
+@keyframes statusDot {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.42);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.15);
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes floatBurst {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.55; }
+  50% { transform: translateY(-10px) scale(1.15); opacity: 1; }
 }
 </style>

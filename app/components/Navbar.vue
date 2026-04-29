@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, onMounted } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 const router = useRouter();
@@ -104,12 +104,18 @@ const handleGoogleLoginSuccess = async (response) => {
 
 const menuItems = [
   { name: 'ទំព័រដើម', id: 'home', to: '/' },
+  { name: 'វិញ្ញាសាប្រឡងក្របខណ្ឌ', id: 'exam', to: '/exam' },
   { name: 'អនុវត្តប្រចាំថ្ងៃ', id: 'daily', to: '/daily' },
   { name: 'ពិន្ទុសរុប', id: 'weekly', to: '/weekly' },
   { name: 'ប្រភពគោល', id: 'source', to: '/source' },
+  
 ];
 
 const isMenuItemActive = (to) => route.path === to;
+
+watch(() => route.fullPath, () => {
+  closeProfileMenu();
+});
 </script>
 
 <template>

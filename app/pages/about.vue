@@ -219,19 +219,19 @@ onUnmounted(() => {
              </div>
         </div>
 
-        <!-- 6. Founder & Team -->
-        <div class="space-y-6">
-            <!-- <h2 class="font-kantumruy text-4xl text-center text-[#1e3a8a] -mt-4">ស្ថាបនិក និងអ្នកអភិវឌ្ឍន៍</h2> -->
+       
+        <!-- <div class="space-y-6">
+            <h2 class="font-kantumruy text-4xl text-center text-[#1e3a8a] -mt-4">ស្ថាបនិក និងអ្នកអភិវឌ្ឍន៍</h2>
             <div class="flex w-fit mx-auto items-center justify-center gap-3 bg-[#1e3a8a] text-white p-3 rounded-full mb-6 shadow-md">
                 <h2 class="font-kantumruy text-2xl leading-none text-center">ស្ថាបនិក និងអ្នកអភិវឌ្ឍន៍</h2>
             </div>
             
-            <!-- Founder Card -->
+            
             <div class="bg-white rounded-3xl shadow-md p-6 border border-gray-100 flex flex-col md:flex-row items-center gap-6 max-w-4xl mx-auto hover:shadow-lg transition-shadow dark:border-white/10 dark:bg-slate-900/80 dark:shadow-[0_24px_70px_rgba(0,0,0,0.28)]">
-                <!-- <div class="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 relative">
+                <div class="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 relative">
                     <div class="absolute inset-0 bg-blue-100 rounded-full transform rotate-6"></div>
                     <img src="/logo.png" class="w-full h-full rounded-full object-cover border-4 border-white shadow-md relative z-10" alt="Founder">
-                </div> -->
+                </div>
                 <div class="text-center md:text-left flex-1">
                     <h3 class="font-kantumruy text-xl text-[#1e3a8a]">លោក ម៉ៅ ឌួង ស៊ូ - Mao Doung SOU</h3>
                     <p class="text-xs  text-gray-400 uppercase tracking-widest mb-3 dark:text-slate-400">ស្ថាបនិក និងចក្ខុវិស័យ (Founder & Visionary)</p>
@@ -241,12 +241,12 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <!-- Tech Lead Card -->
+            
             <div class="bg-white rounded-3xl shadow-md p-6 border border-gray-100 flex flex-col md:flex-row items-center gap-6 max-w-4xl mx-auto hover:shadow-lg transition-shadow dark:border-white/10 dark:bg-slate-900/80 dark:shadow-[0_24px_70px_rgba(0,0,0,0.28)]">
-                <!-- <div class="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 relative">
+                <div class="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 relative">
                     <div class="absolute inset-0 bg-green-100 rounded-full transform -rotate-6"></div>
                     <img src="/logo.png" class="w-full h-full rounded-full object-cover border-4 border-white shadow-md relative z-10" alt="Tech Lead">
-                </div> -->
+                </div>
                 <div class="text-center md:text-left flex-1">
                      <h3 class="font-kantumruy text-xl text-[#1e3a8a]">លោក ឯម គីមសាន - Em Kimsan</h3>
                     <p class="text-xs text-gray-400 uppercase tracking-widest mb-3 dark:text-slate-400">ប្រធានផ្នែកអភិវឌ្ឍន៍បច្ចេកវិទ្យា (Technology Development)</p>
@@ -256,7 +256,7 @@ onUnmounted(() => {
                 </div>
             </div>
 
-        </div>
+        </div> -->
 
     </div>
 
